@@ -6,12 +6,13 @@ This repository is a composite GitHub Action named `cdk-diff-summary`.
 
 - Keep the action dependency-free at runtime.
 - Keep the action entrypoint in `scripts/cdk_diff_summary.py`.
-- Keep implementation modules under `scripts/cdk_diff_summary/`.
+- Keep implementation modules under `src/cdk_diff_summary/`.
 - Do not inline Python logic in `action.yml`.
 - Preserve backward compatibility for existing action inputs where practical.
 - Never show CDK/CloudFormation before/after values in summaries; show changed
   field paths only.
-- Treat CDK diff JSON as potentially sensitive infrastructure data.
+- Treat CloudFormation change set JSON as potentially sensitive infrastructure
+  data.
 - Keep default noise reduction conservative. Do not hide removals or
   replacements.
 
@@ -20,8 +21,10 @@ This repository is a composite GitHub Action named `cdk-diff-summary`.
 Before proposing or completing code changes, run:
 
 ```bash
-poetry run test
-poetry run ruff check .
+python -m pytest
+ruff check .
+python -m build
+twine check dist/*
 ```
 
 If either command cannot be run, say so explicitly and explain why.
@@ -43,5 +46,5 @@ For Copilot reviews, pay special attention to:
 - README examples staying aligned with implemented behavior.
 - CI smoke tests exercising the real composite action with `uses: ./`,
   including at least one larger example fixture summary.
-- Parser changes remaining tolerant of CDK diff JSON shape differences across
-  CDK versions.
+- Parser changes remaining tolerant of CloudFormation change set JSON shape
+  differences while preserving existing normalized fixture support.

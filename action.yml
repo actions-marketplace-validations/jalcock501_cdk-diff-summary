@@ -1,12 +1,12 @@
 name: cdk-diff-summary
-description: Summarize AWS CDK diff JSON in GitHub Actions step summaries.
+description: Summarize CloudFormation change set JSON in GitHub Actions step summaries.
 author: cdk-diff-summary contributors
 branding:
   icon: layers
   color: orange
 inputs:
   diff-json-path:
-    description: Path to JSON produced by cdk diff --json.
+    description: Path to CDK or CloudFormation change set JSON.
     required: true
   summary-title:
     description: Markdown heading for the summary.
@@ -50,4 +50,6 @@ runs:
         FAIL_ON_REMOVE: ${{ inputs.fail-on-remove }}
         FAIL_ON_REPLACE: ${{ inputs.fail-on-replace }}
         SUMMARY_OUTPUT_PATH: ${{ inputs.summary-output-path }}
-      run: python "$GITHUB_ACTION_PATH/scripts/cdk_diff_summary.py"
+      run: >-
+        python "$GITHUB_ACTION_PATH/scripts/cdk_diff_summary.py"
+        --github-step-summary "$GITHUB_STEP_SUMMARY"
